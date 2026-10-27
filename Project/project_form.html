@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="all">
+        <h1>Form Project</h1>
+        <form action="">
+
+            <div class="top-form">
+                <label for="name">Name:</label>
+                <input type="text" name="name" id="name" placeholder="Your name">
+
+                <label for="major">Major:</label>
+                <input type="text" name="major" id="major" placeholder="Your major">
+            </div>
+
+            <fieldset>
+                <legend>Your details</legend>
+
+                <div class="detail-space">
+                    <label for="email">Email: </label>
+                    <input type="email" name="email" id="email" placeholder="example@domain.com"> <br>
+                </div>
+
+                <div class="detail-space">
+                    Gender: 
+                    <input type="radio" name="gender" id="female" value="female">
+                    <label for="female">Female</label>
+                    <input type="radio" name="gender" id="male" value="male">
+                    <label for="male">Male</label> <br>
+                </div>
+
+                <div class="detail-space">
+                    Grade: 
+                    <select name="grade" id="grade">
+                        <option value="freshman">Freshman</option>
+                        <option value="sophomore">Sophomore</option>
+                        <option value="junior">Junior</option>
+                        <option value="senior">Senior</option>
+                    </select>
+                </div>
+            </fieldset>
+            <br>
+            <fieldset>
+                <legend>Semester Feedback</legend>
+
+                <div class="detail-space">
+                    How is your semester going? 
+                    <select name="semester-going" id="semster-going" class="semester-select">
+                        <option value="excellent">Excellent</option>
+                    </select> <br>
+                </div>
+
+                <div class="detail-space">
+                    Which subject are challenging? <br>
+                    <div class="subject-row">
+                        <input type="checkbox" name="subject" value="web"> Web
+                        <input type="checkbox" name="subject" value="python"> Python
+                        <input type="checkbox" name="subject" value="english"> English
+                        <input type="checkbox" name="subject" value="math"> Math
+                    </div>
+                </div>
+
+                <div class="detail-space">
+                    Favorite day of the week: <br>
+                    <div class="day-row">
+                        <input type="radio" name="day" value="monday"> Monday
+                        <input type="radio" name="day" value="tuesday"> Tuesday
+                        <input type="radio" name="day" value="wednesday"> Wednesday
+                        <input type="radio" name="day" value="thursday"> Thursday
+                        <input type="radio" name="day" value="friday"> Friday 
+                    </div>
+                </div>
+
+                Additional Comments: <br>
+                <textarea name="feedback" id="feedback" cols="30" rows="4" placeholder="Your feedback..."></textarea>
+            </fieldset>
+
+            <button action="submit">Submit</button>
+        </form>
+    </div>
+</body>
+</html>
