@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Project</title>
+
+  <!-- Font: Sixtyfour Convergence & Qwigley (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Qwigley&family=Sixtyfour+Convergence&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="page">
+
+    <header id="top">
+      <h1>CSS Project</h1>
+    </header>
+
+    <div class="top-bar">
+      <label for="name">Name :</label>
+      <input type="text" id="name">
+      <label for="major">Major :</label>
+      <input type="text" id="major">
+      <button type="button" class="btn-info">Submit your information</button>
+    </div>
+
+    <section class="survey-head">
+      <h1>Survey Form</h1>
+      <p>Please fill the form as best as you can! Allowing all the CSS rules. Thank you so much GRIN as always.</p>
+    </section>
+
+    <form>
+      <fieldset class="details">
+        <legend>Your Details:</legend>
+
+        <div class="row">
+          <label for="email">Email :</label>
+          <input type="email" id="email">
+        </div>
+
+        <div class="row">
+          <label>Gender :</label>
+          <input type="radio" name="gender" id="female"><span class="opt">Female</span>
+          <input type="radio" name="gender" id="male"><span class="opt">Male</span>
+        </div>
+
+        <div class="row">
+          <label for="grade">Grade :</label>
+          <select id="grade">
+            <option>Freshman</option>
+            <option>Sophomore</option>
+            <option>Junior</option>
+            <option>Senior</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset class="questions">
+        <legend>Questions :</legend>
+
+        <div class="row">
+          <label for="semester">How is your semester going?</label>
+          <select id="semester">
+            <option>Best</option>
+            <option>Good</option>
+            <option>Okay</option>
+            <option>Bad</option>
+          </select>
+        </div>
+
+        <div class="row" style="margin-bottom:0">
+          <span class="q">What class are you struggling with?</span>
+        </div>
+        <div class="row">
+          <input type="checkbox"><span class="opt">Web</span>
+          <input type="checkbox"><span class="opt">Python</span>
+          <input type="checkbox"><span class="opt">English</span>
+          <input type="checkbox"><span class="opt">Math</span>
+        </div>
+
+        <div class="row" style="margin-bottom:0">
+          <span class="q">What day do you like the most?</span>
+        </div>
+        <div class="row">
+          <input type="radio" name="day"><span class="opt">Monday</span>
+          <input type="radio" name="day"><span class="opt red">Tuesday</span>
+          <input type="radio" name="day"><span class="opt red">Wednesday</span>
+          <input type="radio" name="day"><span class="opt">Thursday</span>
+          <input type="radio" name="day"><span class="opt">Friday</span>
+        </div>
+
+        <div class="row" style="margin-bottom:0">
+          <label for="comments">Comments</label>
+        </div>
+        <textarea id="comments"></textarea>
+      </fieldset>
+
+      <div class="goto">
+        <a href="#top">Go to the Top</a>
+      </div>
+
+      <button type="submit" class="btn-review">Submit review</button>
+    </form>
+
+  </div>
+
+</body>
+</html>
