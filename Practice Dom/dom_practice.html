@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOM Practice 1</title>
+  <script>
+    function setResults(text) {
+      if (document.getElementById("lowerCase").checked) {
+        text = text.toLowerCase();
+      } else if (document.getElementById("upperCase").checked) {
+        text = text.toUpperCase();
+      }
+
+      document.getElementById("result").value = text;
+    }
+
+    function resetGUI() {
+      document.getElementById("result").value = "";
+      document.getElementById("lowerCase").checked = true;
+    }
+  </script>
+</head>
+<body>
+    <h2>Simple Sample GUI</h2>
+
+  <button type="button" onclick="setResults('Good Results')">Good Results</button>
+  <button type="button" onclick="setResults('Bad Results')">Bad Results</button>
+  <br><br>
+
+  <label for="result">Result:</label>
+  <input type="text" id="result" readonly />
+  <br><br>
+
+  <label>
+    <input type="radio" name="caseOption" id="lowerCase" checked />
+    Lower case
+  </label>
+  <label>
+    <input type="radio" name="caseOption" id="upperCase" />
+    Upper case
+  </label>
+  <br><br>
+
+  <button type="button" onclick="resetGUI()">Reset</button>
+</body>
+</html>
