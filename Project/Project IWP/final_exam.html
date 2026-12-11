@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Project</title>
+
+  <!-- Font: Sixtyfour Convergence & Qwigley (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Qwigley&family=Sixtyfour+Convergence&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    function changeColor(){
+        let heading = document.querySelector("header#top h1");
+        if (heading.style.textDecorationColor == "red") {
+            heading.style.textDecorationColor = "#1a1aff";
+        } else {
+            heading.style.textDecorationColor = "red";
+        }
+    }
+
+    function showInformation(){
+        let txt;
+        let name = document.getElementById("name").value;
+        let major = document.getElementById("major").value;
+
+        txt = "Hello " + name + "! Your major is " + major
+        if (name == "" || major == ""){
+            alert("Please enter Your name and major.")
+        } else {
+            document.getElementById("information").innerHTML = txt; 
+        }
+    }
+
+    function changeInputColorEmail(){
+        document.getElementById("email").style.backgroundColor = "lightyellow";   
+    }
+
+    function optHoverGender(){
+        let male = document.getElementById("male");
+        let female = document.getElementById("female");
+
+        if (female.checked) {
+            document.getElementById("femaleText").style.backgroundColor = "lightgreen";
+            document.getElementById("maleText").style.backgroundColor = "transparent";
+        } else if (male.checked) {
+            document.getElementById("maleText").style.backgroundColor = "lightgreen";
+            document.getElementById("femaleText").style.backgroundColor = "transparent";
+        }
+    }
+
+    function showGrade(){
+        let grade = document.getElementById("grade").value;
+        document.getElementById("gradeDisplay").innerHTML = "Your current grade is: " + grade;
+    }
+
+    function showSemesterEvaluation(){
+        let semester = document.getElementById("semester").value;
+        document.getElementById("semesterDisplay").innerHTML = "Your semester evaluation: " + semester;
+    }
+
+    function showClassStruggle(){
+        let txt = "";
+
+        let web = document.getElementById("web");
+        let python = document.getElementById("python");
+        let english = document.getElementById("english");
+        let math = document.getElementById("math");
+
+        if (web.checked) {
+            txt = txt + "You selected <b>Web</b> subject. <br>";
+        } else if (python.checked) {
+            txt = txt + "You selected <b>Python</b> subject. <br>";
+        } else if (english.checked) {
+            txt = txt + "You selected <b>English</b> subject. <br>";
+        } else if (math.checked) {
+            txt = txt + "You selected <b>Math</b> subject. <br>";
+        }
+
+        document.getElementById("classInfo").innerHTML = txt;
+    }
+
+    function showDayLikeMost(){
+        let days = document.getElementsByName("day");
+        let txt;
+
+        if (days[0].checked) {
+            txt = "You selected Monday!";
+        } else if (days[1].checked) {
+            txt = "You selected Tuesday!";
+        } else if (days[2].checked) {
+            txt = "You selected Wednesday!";
+        } else if (days[3].checked) {
+            txt = "You selected Thursday!";
+        } else if (days[4].checked) {
+            txt = "You selected Friday!";
+        }
+
+        document.getElementById("dayInfo").innerHTML = txt;
+    }
+
+    function showCharacterType(){
+        let comments = document.getElementById("comments").value;
+
+        document.getElementById("wordCount").innerHTML = "Characters typed: " + comments.length;
+    }
+
+  </script>
+</head>
+<body>
+
+  <div class="page">
+
+    <header id="top">
+      <h1 title="Click to change the heading color" onclick="changeColor()">IWP Project</h1>
+    </header>
+
+    <div class="top-bar">
+      <label for="name">Name :</label>
+      <input type="text" id="name" style="font-size: 60%;">
+      <label for="major">Major :</label>
+      <input type="text" id="major" style="font-size: 60%;">
+      <button type="button" class="btn-info" onclick="showInformation()">Submit your information</button> 
+      <br>
+      <p id="information" style="font-size: 60%;"></p>
+    </div>
+
+    <section class="survey-head">
+      <h1>Survey Form</h1>
+      <p>Please fill the form as best as you can! Allowing all the CSS rules. Thank you so much GRIN as always.</p>
+    </section>
+
+    <form>
+      <fieldset class="details">
+        <legend>Your Details:</legend>
+
+        <div class="row">
+          <label for="email">Email :</label>
+          <input type="email" id="email" style="font-size: 60%;" oninput="changeInputColorEmail()">
+        </div>
+
+        <div class="row">
+          <label>Gender :</label>
+          <input type="radio" name="gender" id="female" onchange="optHoverGender()">
+          <span class="opt" id="femaleText">Female</span>
+          <input type="radio" name="gender" id="male" onchange="optHoverGender()">
+          <span class="opt" id="maleText">Male</span>
+        </div>
+
+        <div class="row">
+          <label for="grade">Grade :</label>
+          <select id="grade" onchange="showGrade()">
+            <option>Freshman</option>
+            <option>Sophomore</option>
+            <option>Junior</option>
+            <option>Senior</option>
+          </select>
+        </div>
+        <p id="gradeDisplay" style="font-size: 60%;"></p>
+      </fieldset>
+
+      <fieldset class="questions">
+        <legend>Questions :</legend>
+
+        <div class="row">
+          <label for="semester">How is your semester going?</label>
+          <select id="semester" onchange="showSemesterEvaluation()">
+            <option>Best</option>
+            <option>Good</option>
+            <option>Average</option>
+            <option>Bad</option>
+          </select>
+        </div>
+
+        <div class="row" style="margin-bottom:0">
+          <span class="q">What class are you struggling with?</span>
+        </div>
+        <div class="row">
+          <input type="checkbox" id="web" onchange="showClassStruggle()">
+          <span class="opt">Web</span>
+          <input type="checkbox" id="python" onchange="showClassStruggle()">
+          <span class="opt">Python</span>
+          <input type="checkbox" id="english" onchange="showClassStruggle()">
+          <span class="opt">English</span>
+          <input type="checkbox" id="math" onchange="showClassStruggle()">
+          <span class="opt">Math</span>
+        </div>
+
+        <div class="row" style="margin-bottom:0">
+            <span class="q">What day do you like the most?</span>
+        </div>
+
+        <div class="row">
+            <input type="radio" name="day" value="Monday" onchange="showDayLikeMost()">
+            <span class="opt">Monday</span>
+
+            <input type="radio" name="day" value="Tuesday" onchange="showDayLikeMost()">
+            <span class="opt red">Tuesday</span>
+
+            <input type="radio" name="day" value="Wednesday" onchange="showDayLikeMost()">
+            <span class="opt red">Wednesday</span>
+
+            <input type="radio" name="day" value="Thursday" onchange="showDayLikeMost()">
+            <span class="opt">Thursday</span>
+
+            <input type="radio" name="day" value="Friday" onchange="showDayLikeMost()">
+            <span class="opt">Friday</span>
+        </div>
+
+        
+        <div class="row" style="margin-bottom:0">
+            <label for="comments">Comments</label>
+        </div>
+        <textarea id="comments" style="font-size: 60%;" onkeyup="showCharacterType()"></textarea>
+        <p id="wordCount" style="font-size: 60%;"></p>
+        <p id="semesterDisplay" style="font-size: 60%;"></p>
+        <p id="dayInfo" style="font-size: 60%;"></p>
+        <p id="classInfo" style="font-size: 60%;"></p>
+    </fieldset>
+    
+    <div class="goto">
+        <a href="#top">Go to the Top</a>
+    </div>
+    
+    <button type="submit" class="btn-review">Submit review</button>
+</form>
+
+</div>
+
+</body>
+</html>
